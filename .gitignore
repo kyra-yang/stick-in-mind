@@ -1,0 +1,40 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Machine learning model weights
+.cache/
+*.onnx
+*.safetensors
+*.pt
+*.bin
+
+# Java / Spring Boot
+target/
+*.class
+.gradle/
+build/
+
+# Node.js / React / Extension
+node_modules/
+dist/
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
