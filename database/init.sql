@@ -20,9 +20,8 @@ CREATE TABLE notes (
 
 -- note embedding --
 CREATE TABLE embeddings (
-    id                  SERIAL PRIMARY KEY,
+    note_id             INTEGER PRIMARY KEY REFERENCES notes(id) ON DELETE CASCADE,
     content             REAL[] NOT NULL,
-    note_id             INTEGER NOT NULL REFERENCES notes(id) ON DELETE CASCADE UNIQUE,
     update_version      INTEGER NOT NULL,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );
