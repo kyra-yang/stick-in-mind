@@ -7,11 +7,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class HomeController {
     @GetMapping("/")
     public String home() {
-        return "h";
+        return "probably a home page";
     }
 
     @GetMapping("/secured")
     public String secured() {
-        return "s";
+        return "probably secured?";
     }
 }

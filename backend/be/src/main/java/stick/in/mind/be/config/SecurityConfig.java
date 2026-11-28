@@ -2,14 +2,19 @@ package stick.in.mind.be.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import static org.springframework.security.config.Customizer.withDefaults;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
+import lombok.AllArgsConstructor;
+import stick.in.mind.be.service.CustomOidcUserService;
+
 @Configuration
 @EnableWebSecurity
+@AllArgsConstructor
 public class SecurityConfig {
+    private final CustomOidcUserService customOidcUserService;
+
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         return http
@@ -17,8 +22,11 @@ public class SecurityConfig {
                 auth.requestMatchers("/").permitAll();
                 auth.anyRequest().authenticated();
             })
-            .oauth2Login(withDefaults())
-            .formLogin(withDefaults())
+            .oauth2Login(oauth2 -> oauth2
+                .userInfoEndpoint(userInfo -> userInfo
+                    .oidcUserService(customOidcUserService)
+                )
+            )
             .build();
     }
 }
