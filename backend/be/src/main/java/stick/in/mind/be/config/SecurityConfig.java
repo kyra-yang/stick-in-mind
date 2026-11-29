@@ -26,6 +26,7 @@ public class SecurityConfig {
                 .userInfoEndpoint(userInfo -> userInfo
                     .oidcUserService(customOidcUserService)
                 )
+                .defaultSuccessUrl("http://localhost:5173/", true)
             )
             .build();
     }
