@@ -12,7 +12,9 @@ export function Navbar() {
             justifyContent: "space-between",
             width: "100%",
             padding: "16px 24px",
-            boxSizing: "border-box"
+            boxSizing: "border-box",
+            backgroundColor: "color-mix(in srgb, var(--bg) 90%, white 10%)",
+            borderBottom: "2px solid var(--border)",
         }}>
             {/* Profile */}
             <IconButton
