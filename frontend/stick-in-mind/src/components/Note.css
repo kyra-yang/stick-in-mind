@@ -1,0 +1,47 @@
+.sticky-note {
+  background: linear-gradient(
+    135deg,
+    #ffffcc 70%,
+    #f0e9a8 100%
+    );
+  color: #000;
+  width: 40vw;
+  height: 65vh;
+  padding: 2rem;
+  box-sizing: border-box;
+  box-shadow: 5px 5px 12px rgba(0, 0, 0, 0.2);
+  position: relative;
+  border-radius: 20px;
+  transform: rotate(3deg);
+}
+
+.sticky-note-input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: #000;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.sticky-note::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(
+    135deg,
+    #dada88 50%,
+    transparent 50%
+  );
+  border-top-left-radius: 20px;
+  box-shadow: -3px -3px 5px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
