@@ -1,9 +1,20 @@
 import { useNavigate } from "react-router-dom";
 import { LogOut, CircleUserRound, Menu } from "lucide-react";
 import { IconButton } from "./IconButton";
+import { useAuth } from "../services/AuthContext";
 
 export function Navbar() {
     const navigate = useNavigate();
+    const { logout } = useAuth();
+
+    const handleLogout = async () => {
+        try {
+            await logout();
+            navigate("/login", { replace: true });
+        } catch (error) {
+            alert("Unable to log out. Please try again.");
+        }
+    };
 
     return (
         <div style={{
@@ -30,7 +41,7 @@ export function Navbar() {
             </IconButton>
 
             {/* Logout */}
-            <IconButton tooltip="Log out">
+            <IconButton tooltip="Log out" onClick={handleLogout}>
                 <LogOut size={28} />
             </IconButton>
         </div>
