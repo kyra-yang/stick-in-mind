@@ -1,54 +1,120 @@
-.notes-section {
-  width: 100%;
+.profile-container {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
+.profile-content {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    gap: 0;
+}
+
+.profile-info {
+    flex: 20;
+    min-height: 0;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.notes-counter {
+    flex: 20;
+    min-height: 0;
+    width: 80%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-bottom: 2px solid var(--border);
+}
+
+.notes-counter > div {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.notes-section {
+    flex: 60;
+    min-height: 0;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1.5rem;
+    box-sizing: border-box;
+}
+
+.notes-section > h2 {
+    flex-shrink: 0;
+}
+
+/* Search bar and status filter */
 .notes-toolbar {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+    flex-shrink: 0;
 }
 
 .notes-toolbar input {
-  flex: 1;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
 
 .notes-toolbar input,
 .notes-toolbar select {
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 1rem;
-  background: var(--bg);
-  color: inherit;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: var(--bg);
+    color: inherit;
 }
 
+/* Independently scrollable notes list */
 .notes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 0.5rem;
+    border: 2px solid var(--border);
+    padding: 1rem;
 }
 
-.notes-counter {
-  display: flex;
-  justify-content: space-evenly;
-  gap: 1rem;
-  padding: 1rem;
-  text-align: center;
+/* Prevent individual note cards from shrinking */
+.notes-list > * {
+    flex-shrink: 0;
 }
 
-.notes-counter > div {
-  flex: 1;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem;
+.profile-info,
+.notes-counter,
+.notes-section {
+    width: 90%;
+    max-width: 1000px;
+    margin-inline: auto;
+    box-sizing: border-box;
 }
 
-.notes-counter h2 {
-  margin: 0;
-}
-
-.notes-counter p {
-  margin: 0.5rem 0 0;
-  opacity: 0.7;
-}

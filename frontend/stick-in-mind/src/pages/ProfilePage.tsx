@@ -68,69 +68,71 @@ export default function ProfilePage() {
     }
 
     return (
-        <div>
+        <div className="profile-container">
             <Navbar />
 
-            {/* Basic: name, email, profile picture */}
-            <section className="profile-info">
-                <h2>{user?.userName}</h2>
-                <p>{user?.email}</p>
-            </section>
+            <main className="profile-content">
+                {/* Basic: name, email, profile picture */}
+                <section className="profile-info">
+                    <h2>{user?.userName}</h2>
+                    <p>{user?.email}</p>
+                </section>
 
-            {/* Notes Counter: unfinished and finished numbers */}
-            <section className="notes-counter">
-                <div>
-                    <h2>{totalCount}</h2>
-                    <p>Total Notes</p>
-                </div>
+                {/* Notes Counter: unfinished and finished numbers */}
+                <section className="notes-counter">
+                    <div>
+                        <h2>{totalCount}</h2>
+                        <p>Total Notes</p>
+                    </div>
 
-                <div>
-                    <h2>{unfinishedCount}</h2>
-                    <p>Unfinished</p>
-                </div>
+                    <div>
+                        <h2>{unfinishedCount}</h2>
+                        <p>Unfinished</p>
+                    </div>
 
-                <div>
-                    <h2>{finishedCount}</h2>
-                    <p>Finished</p>
-                </div>
-            </section>
+                    <div>
+                        <h2>{finishedCount}</h2>
+                        <p>Finished</p>
+                    </div>
+                </section>
 
-            {/* Notes List */}
-            <section className="notes-section">
-                <h2>My Notes</h2>
+                {/* Notes List */}
+                <section className="notes-section">
+                    <h2>My Notes</h2>
 
-                <div className="notes-toolbar">
-                    <input
-                        type="search"
-                        placeholder="Search your notes..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
+                    <div className="notes-toolbar">
+                        <input
+                            type="search"
+                            placeholder="Search your notes..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
 
-                    <select
-                        value={filter}
-                        onChange={(e) =>
-                            setFilter(e.target.value as "all" | "finished" | "unfinished")
+                        <select
+                            value={filter}
+                            onChange={(e) =>
+                                setFilter(e.target.value as "all" | "finished" | "unfinished")
+                            }
+                        >
+                            <option value="all">All Notes</option>
+                            <option value="unfinished">Unfinished</option>
+                            <option value="finished">Finished</option>
+                        </select>
+                    </div>
+
+                    <div className="notes-list">
+                        {loading ? (<p>Loading notes...</p>) 
+                            : error ? (<p>{error}</p>) 
+                            : filteredNotes.length === 0 ? (<p>No notes found.</p>) 
+                            : (filteredNotes.map(note => (
+                                    <NoteCard key={note.id} note={note} onClick={() => setSelectedNote(note)}/>
+                                ))
+                            )
                         }
-                    >
-                        <option value="all">All Notes</option>
-                        <option value="unfinished">Unfinished</option>
-                        <option value="finished">Finished</option>
-                    </select>
-                </div>
-
-                <div className="notes-list">
-                    {loading ? (<p>Loading notes...</p>) 
-                        : error ? (<p>{error}</p>) 
-                        : filteredNotes.length === 0 ? (<p>No notes found.</p>) 
-                        : (filteredNotes.map(note => (
-                                <NoteCard key={note.id} note={note} onClick={() => setSelectedNote(note)}/>
-                            ))
-                        )
-                    }
-                </div>
-            </section>
-
+                    </div>
+                </section>
+            </main>
+            
             {selectedNote !== null && (
                 <NoteModal
                     key={selectedNote.id}
