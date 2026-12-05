@@ -27,6 +27,8 @@ export default function Dashboard() {
       } else {
         await updateNoteContent(noteId, content);
       }
+      window.alert("Note successfully saved!");
+      handleNewNote();
     } catch (error) {
       setError("Failed to save note");
     } finally {
