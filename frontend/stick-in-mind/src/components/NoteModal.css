@@ -10,9 +10,8 @@
 }
 
 .note-modal {
-  width: 500px;
-  max-width: 90vw;
-  max-height: 90dvh;
+  width: 50vw;
+  height: 80vh;
   overflow-y: auto;
   padding: 1.5rem;
   box-sizing: border-box;
@@ -31,13 +30,9 @@
   align-items: center;
 }
 
-.note-modal-header h2 {
-  margin: 0;
-}
-
 .note-modal-content {
   width: 100%;
-  height: 200px;
+  height: 40%;
   padding: 1rem;
   box-sizing: border-box;
   resize: vertical;
@@ -61,17 +56,15 @@
   font-size: 0.8rem;
   opacity: 0.6;
   border-top: 1px solid var(--border);
-  padding-top: 0.5rem;
-}
-
-.note-modal-details p {
-  margin: 0.4rem 0;
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .note-modal-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-top: 1rem;
 }
 
 .note-modal-save-actions {
@@ -84,17 +77,43 @@
   padding: 0.25rem;
 }
 
-.note-modal .note-modal-delete {
-  color: #ef4444;
-  border-color: #ef4444;
-}
-
-.note-modal-save-actions button:last-child {
-  background: #e8e8e8;
-  color: #000;
-}
 
 .note-modal-error {
   color: #ef4444;
   font-size: 0.9rem;
+}
+
+.note-modal-header {
+    flex: 10;
+}
+
+.note-modal-content {
+    flex: 45;
+    height: auto;
+    min-height: 0;
+}
+
+.note-modal-status {
+    flex: 5;
+}
+
+.note-modal-details {
+    flex: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.note-modal-actions {
+    flex: 20;
+    margin-top: 0;
+    min-height: 0;
+}
+
+.note-modal-actions button {
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
 }

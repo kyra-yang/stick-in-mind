@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { LogOut, CircleUserRound, Menu } from "lucide-react";
+import { LogOut, CircleUserRound, StickyNote } from "lucide-react";
 import { IconButton } from "./IconButton";
 import { useAuth } from "../services/AuthContext";
 
@@ -36,8 +36,8 @@ export function Navbar() {
             </IconButton>
 
             {/* Display all notes */}
-            <IconButton tooltip="View all your notes">
-                <Menu size={28} />
+            <IconButton tooltip="Go to dashboard and write a note" onClick={() => navigate("/")}>
+                <StickyNote size={28} />
             </IconButton>
 
             {/* Logout */}
