@@ -1,0 +1,41 @@
+.note-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--bg) 90%, white 10%);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: normal;
+  transition: background 0.2s ease;
+}
+
+.note-card:hover {
+  background: color-mix(in srgb, var(--bg) 80%, white 20%);
+}
+
+.note-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-card-content {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note-card-status {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.note-card svg {
+  flex-shrink: 0;
+}

@@ -1,0 +1,54 @@
+.notes-section {
+  width: 100%;
+}
+
+.notes-toolbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.notes-toolbar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.notes-toolbar input,
+.notes-toolbar select {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: var(--bg);
+  color: inherit;
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notes-counter {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.notes-counter > div {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.notes-counter h2 {
+  margin: 0;
+}
+
+.notes-counter p {
+  margin: 0.5rem 0 0;
+  opacity: 0.7;
+}
