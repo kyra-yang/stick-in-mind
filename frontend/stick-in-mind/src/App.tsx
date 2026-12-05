@@ -4,6 +4,7 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AuthProvider from "./services/AuthContext";
 import ProfilePage from "./pages/ProfilePage";
+import SettingsPage from "./pages/SettingsPage";
 
 export default function App() {
     return (
@@ -18,6 +19,10 @@ export default function App() {
                 <Route
                     path="/profile"
                     element={<ProtectedRoute> <ProfilePage /> </ProtectedRoute>}
+                />
+                <Route
+                    path="/settings"
+                    element={<ProtectedRoute> <SettingsPage /> </ProtectedRoute>}
                 />
             </Routes>
         </BrowserRouter>
