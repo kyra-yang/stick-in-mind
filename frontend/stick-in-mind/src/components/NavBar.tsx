@@ -1,12 +1,17 @@
-import { useNavigate } from "react-router-dom";
-import { LogOut, CircleUserRound, Menu } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { LogOut, CircleUserRound, StickyNote, Settings } from "lucide-react";
 import { IconButton } from "./IconButton";
 import { useAuth } from "../services/AuthContext";
 
 export function Navbar() {
     const navigate = useNavigate();
+    const location = useLocation();
     const { logout } = useAuth();
 
+    // whether the user is currently on the dashboard
+    const isDashboard = location.pathname === "/";
+
+    // helper: logout
     const handleLogout = async () => {
         try {
             await logout();
@@ -26,18 +31,26 @@ export function Navbar() {
             boxSizing: "border-box",
             backgroundColor: "color-mix(in srgb, var(--bg) 90%, white 10%)",
             borderBottom: "2px solid var(--border)",
+            flexShrink: 0,
         }}>
-            {/* Profile */}
+            {/* Settings */}
             <IconButton
-                tooltip="View your profile"
-                onClick={() => navigate("/profile")}
+                tooltip="Settings"
+                onClick={() => navigate("/settings")}
             >
-                <CircleUserRound size={28} />
+                <Settings size={28} />
             </IconButton>
 
-            {/* Display all notes */}
-            <IconButton tooltip="View all your notes">
-                <Menu size={28} />
+            {/* Switch between dashboard and profile */}
+            <IconButton
+                tooltip={isDashboard ? "View your profile" : "Write a note"}
+                onClick={() => navigate(isDashboard ? "/profile" : "/")}
+            >
+                {isDashboard ? (
+                    <CircleUserRound size={28} />
+                ) : (
+                    <StickyNote size={28} />
+                )}
             </IconButton>
 
             {/* Logout */}

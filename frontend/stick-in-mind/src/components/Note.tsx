@@ -1,9 +1,11 @@
-import { useState } from "react";
 import "./Note.css";
 
-export default function Note() {
-  const [content, setContent] = useState("");
+interface NoteProps {
+  content: string;
+  setContent: (content: string) => void;
+}
 
+export default function Note({ content, setContent }: NoteProps) {
   return (
     <div className="sticky-note">
       <textarea
