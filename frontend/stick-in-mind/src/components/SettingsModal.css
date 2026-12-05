@@ -1,0 +1,88 @@
+.settings-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.settings-modal {
+    width: 400px;
+    max-width: 90vw;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.settings-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings-modal-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.settings-modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: left;
+}
+
+.settings-modal-field input {
+    width: 100%;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font-size: 1rem;
+}
+
+.settings-modal-field input:read-only {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.settings-modal-description {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.settings-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.settings-modal-actions button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.settings-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border: none;
+}
+
+.settings-modal-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
