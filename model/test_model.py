@@ -1,4 +1,4 @@
-from main import encode_note, matches_sort
+from model.model import encode_note, matches_sort
 
 notes = [
     {

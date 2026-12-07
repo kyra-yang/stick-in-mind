@@ -1,44 +1,61 @@
-from sentence_transformers import SentenceTransformer
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
 
-# import the model
-model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
+from model import encode_note, matches_sort
 
-# encode all un-encoded notes
-def encode_note(notes):
-    # no un-encoded notes
-    if not notes:
-        return []
-
-    contents = [note["content"] for note in notes]
-    embeddings = model.encode(contents)
-
-    return [{
-        "id": note["id"],
-        "content": embedding.tolist(),
-        "update_version": note["update_version"]
-    } for note, embedding in zip(notes, embeddings)]
+app = FastAPI(title="Stick-in-Mind Model Service")
 
 
-# sort all the notes according to the relavance of current website title
-def matches_sort(title, notes):
-    # if website title empty
-    if not title.strip():
-        return[]
-    # if no encoded notes
-    if not notes:
-        return []
+# ---------- Request models ----------
 
-    # encode website title
-    title_embedding = model.encode(title)
+# a note that requires embedding generation.
+class NoteInput(BaseModel):
+    id: int
+    content: str
+    update_version: int
 
-    note_embeddings = [note["content"] for note in notes]
-    scores = model.similarity(title_embedding, note_embeddings)[0]
 
-    # pair note id and relevance(similarity)
-    pairs = [{
-        "note_id": note["id"],
-        "score": float(score)
-    } for note, score in zip(notes, scores)]
+# notes sent by be
+class EncodeRequest(BaseModel):
+    notes: list[NoteInput]
 
-    # return sorted (notes(id), score) pair
-    return sorted(pairs, key=lambda x: x["score"], reverse=True)
+
+# an encoded note
+class EncodedNote(BaseModel):
+    id: int
+    content: list[float] = Field(
+        min_length=384,
+        max_length=384
+    )
+
+
+# website title and candidate note embeddings: argvs packaged into a request model(send to sort func)
+class MatchRequest(BaseModel):
+    title: str
+    notes: list[EncodedNote]
+
+
+# ---------- API endpoints ----------
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+# python provided function model_dump() : Convert object to dictionary
+
+
+@app.post("/encode")
+def encode(request: EncodeRequest):
+    # encode all the notes and return the encoded notes
+    notes = [note.model_dump() for note in request.notes]
+
+    return encode_note(notes)
+
+
+@app.post("/match")
+def match(request: MatchRequest):
+    # sort all the notes according to the relavance of current website title
+    notes = [note.model_dump() for note in request.notes]
+
+    return matches_sort(request.title, notes)
