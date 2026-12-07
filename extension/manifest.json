@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "Stick-in-Mind",
+    "version": "0.1.0",
+    "description": "Reminds you of relevant unfinished notes while browsing.",
+    "permissions": [
+        "tabs",
+        "storage",
+        "notifications"
+    ],
+    "host_permissions": [
+        "http://localhost:8080/*"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    }
+}
