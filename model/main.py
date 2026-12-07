@@ -29,7 +29,7 @@ class EncodedNote(BaseModel):
     )
 
 
-# website title and candidate note embeddings
+# website title and candidate note embeddings: argvs packaged into a request model(send to sort func)
 class MatchRequest(BaseModel):
     title: str
     notes: list[EncodedNote]
