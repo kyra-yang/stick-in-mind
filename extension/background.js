@@ -1,7 +1,13 @@
+
 import { getCurrentUser } from "./authService.js";
 import { matchNotes } from "./matchService.js";
 import { isRemindersEnabled } from "./settingsService.js";
-import { showReminders } from "./notificationService.js";
+
+import {
+    showReminders,
+    handleReminderAction,
+    resetVisitReminder
+} from "./notificationService.js";
 
 const DEBOUNCE_DELAY = 500;
 const REQUEST_COOLDOWN = 30 * 1000;
@@ -32,6 +38,7 @@ function scheduleMatching(tabId) {
             if (tab.active && tab.status === "complete") {
                 await handlePage(tab);
             }
+
         } catch (error) {
             console.error("Unable to process tab:", error);
         }
@@ -60,6 +67,7 @@ async function isCurrentPage(tab) {
 }
 
 
+// Retrieve relevant unfinished notes for the current webpage.
 async function handlePage(tab) {
 
     let requestId;
@@ -75,11 +83,13 @@ async function handlePage(tab) {
 
         const url = new URL(tab.url);
 
+        // Only process ordinary HTTP and HTTPS webpages.
         if (url.protocol !== "http:" &&
             url.protocol !== "https:") {
             return;
         }
 
+        // Exclude our own application and Google authentication pages.
         if (url.hostname === "localhost" ||
             url.hostname === "127.0.0.1" ||
             url.hostname === "accounts.google.com") {
@@ -132,7 +142,12 @@ async function handlePage(tab) {
             requestId
         });
 
+        // Send only the webpage title to the matching endpoint.
         const results = await matchNotes(tab.title);
+
+        // Temporary debugging logs.
+        console.log("Website title:", tab.title);
+        console.table(results);
 
         // A newer request may have replaced this request.
         if (activeRequests.get(tab.id)?.requestId !== requestId) {
@@ -157,13 +172,18 @@ async function handlePage(tab) {
             timestamp: Date.now()
         });
 
-        await showReminders(results, user.id, async () =>
+        // Display relevant notes only if the request, account,
+        // consent and webpage are still valid.
+        await showReminders(results, user.id, tab, async () =>
+
             activeRequests.get(tab.id)?.requestId === requestId &&
             await isRemindersEnabled() &&
-            await isCurrentPage(tab)
+            await isCurrentPage(tab) &&
+            (await getCurrentUser())?.id === user.id
         );
 
     } catch (error) {
+
         console.error("Automatic matching failed:", error);
 
     } finally {
@@ -171,6 +191,7 @@ async function handlePage(tab) {
         // Only remove this request, not a newer request.
         if (requestId !== undefined &&
             activeRequests.get(tab.id)?.requestId === requestId) {
+
             activeRequests.delete(tab.id);
         }
     }
@@ -186,8 +207,17 @@ chrome.tabs.onUpdated.addListener(
             changeInfo.url !== undefined) {
 
             activeRequests.delete(tabId);
+
             clearTimeout(timers.get(tabId));
             timers.delete(tabId);
+
+            // A new webpage visit must not inherit the previous
+            // visit's request cooldown or reminder state.
+            recentPages.delete(tabId);
+
+            resetVisitReminder(tabId).catch(error => {
+                console.error("Unable to reset visit:", error);
+            });
         }
 
         if (tab.active &&
@@ -202,8 +232,22 @@ chrome.tabs.onUpdated.addListener(
 
 
 // Detect switching to another tab.
+// Returning to an existing tab counts as a new visit.
 chrome.tabs.onActivated.addListener(({ tabId }) => {
-    scheduleMatching(tabId);
+
+    activeRequests.delete(tabId);
+    recentPages.delete(tabId);
+
+    clearTimeout(timers.get(tabId));
+    timers.delete(tabId);
+
+    resetVisitReminder(tabId)
+        .then(() => {
+            scheduleMatching(tabId);
+        })
+        .catch(error => {
+            console.error("Unable to process tab activation:", error);
+        });
 });
 
 
@@ -215,4 +259,36 @@ chrome.tabs.onRemoved.addListener(tabId => {
     timers.delete(tabId);
     activeRequests.delete(tabId);
     recentPages.delete(tabId);
+
+    resetVisitReminder(tabId).catch(error => {
+        console.error("Unable to remove visit state:", error);
+    });
 });
+
+
+// Receive actions from injected in-page reminders.
+chrome.runtime.onMessage.addListener(
+    (message, sender, sendResponse) => {
+
+        if (message?.type !== "REMINDER_ACTION") {
+            return;
+        }
+
+        handleReminderAction(message, sender)
+            .then(success => {
+                sendResponse({ success });
+            })
+            .catch(error => {
+
+                console.error("Reminder action failed:", error);
+
+                sendResponse({
+                    success: false
+                });
+            });
+
+        // Keep the message channel open while the asynchronous
+        // operation is being processed.
+        return true;
+    }
+);
