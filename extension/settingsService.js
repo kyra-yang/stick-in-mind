@@ -1,3 +1,5 @@
+// simple settings display on extension popup
+
 // reminders are disabled by default.
 export async function isRemindersEnabled() {
     const result = await chrome.storage.local.get({

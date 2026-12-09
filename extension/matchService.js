@@ -1,5 +1,5 @@
+// match notes based on the title of the current webpage
 import { getCsrfToken } from "./csrfService.js";
-
 
 const BACKEND_URL = "http://localhost:8080";
 
@@ -11,6 +11,8 @@ export async function matchNotes(title) {
 
     // fetch the CSRF token associated with the current session.
     const csrf = await getCsrfToken();
+
+    // send match request to be
     const response = await fetch(
         `${BACKEND_URL}/api/match`,
         {
@@ -25,9 +27,7 @@ export async function matchNotes(title) {
     );
 
     if (!response.ok) {
-        throw new Error(
-            `Matching request failed: ${response.status}`
-        );
+        throw new Error(`Matching request failed: ${response.status}`);
     }
 
     return await response.json();

@@ -1,11 +1,10 @@
-
+// Render a reminder on the current webpage.
 export function renderReminder(
     notes,
     expectedUrl,
     expectedTitle,
     reminderId
 ) {
-
     // Prevent delayed reminders from appearing on a different page.
     if (window.location.href !== expectedUrl ||
         document.title !== expectedTitle ||
@@ -35,7 +34,6 @@ export function renderReminder(
 
     // Send the selected action to the background service worker.
     async function handleReminderAction(action) {
-
         if (processing) {
             return;
         }
@@ -65,7 +63,6 @@ export function renderReminder(
     }
 
     const style = document.createElement("style");
-
     style.textContent = `
         * {
             box-sizing: border-box;

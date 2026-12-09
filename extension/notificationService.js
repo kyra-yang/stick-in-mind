@@ -1,4 +1,4 @@
-
+// manage the display of reminders for relevant unfinished notes on visited webpages
 import { renderReminder } from "./reminder.js";
 
 const SIMILARITY_THRESHOLD = 0.2;
@@ -6,15 +6,12 @@ const MAX_RESULTS = 3;
 
 const NOTIFICATION_COOLDOWN = 5 * 60 * 1000;
 
-// Serialise reminder operations to avoid simultaneous updates
-// to cooldown data and webpage visit state.
+// Serialise reminder operations to avoid simultaneous updates to cooldown data and webpage visit state.
 let notificationQueue = Promise.resolve();
 
-
+// execute reminder operations sequentially
 function enqueue(task) {
-
     const result = notificationQueue.then(task);
-
     // A failed operation must not block subsequent operations.
     notificationQueue = result.catch(() => {});
 
@@ -24,7 +21,6 @@ function enqueue(task) {
 
 // Schedule a reminder for the current webpage.
 export function showReminders(results, userId, tab, canDisplay) {
-
     return enqueue(() =>
         createReminder(results, userId, tab, canDisplay)
     );
@@ -32,7 +28,7 @@ export function showReminders(results, userId, tab, canDisplay) {
 
 
 async function createReminder(results, userId, tab, canDisplay) {
-
+    // fetch existing reminders
     const { notificationHistory, visitReminders } =
         await chrome.storage.session.get({
             notificationHistory: {},
@@ -43,7 +39,6 @@ async function createReminder(results, userId, tab, canDisplay) {
 
     // Remove expired five-minute cooldown records.
     for (const key of Object.keys(notificationHistory)) {
-
         if (now - notificationHistory[key] >= NOTIFICATION_COOLDOWN) {
             delete notificationHistory[key];
         }
@@ -51,7 +46,6 @@ async function createReminder(results, userId, tab, canDisplay) {
 
     // Prevent repeated reminders during the same webpage visit.
     const previousReminder = visitReminders[tab.id];
-
     if (previousReminder?.userId === userId &&
         previousReminder?.url === tab.url) {
         return;
@@ -60,7 +54,6 @@ async function createReminder(results, userId, tab, canDisplay) {
     // Select relevant notes that are not currently dismissed.
     const relevantNotes = results
         .filter(note => {
-
             const key = `${userId}:${note.noteId}`;
 
             return note.score >= SIMILARITY_THRESHOLD &&
@@ -82,13 +75,10 @@ async function createReminder(results, userId, tab, canDisplay) {
 
     // Inject the reminder UI into the target webpage.
     const injectionResults = await chrome.scripting.executeScript({
-
         target: {
             tabId: tab.id
         },
-
         func: renderReminder,
-
         args: [
             relevantNotes.map(note => ({
                 content: note.content
@@ -122,9 +112,7 @@ async function createReminder(results, userId, tab, canDisplay) {
 
 // Process the action selected by the user.
 export function handleReminderAction(message, sender) {
-
     return enqueue(async () => {
-
         const tabId = sender.tab?.id;
 
         // Only accept actions from our own extension's
@@ -152,20 +140,16 @@ export function handleReminderAction(message, sender) {
         }
 
         if (message.action === "DISMISS") {
-
             // Start the cooldown when the user explicitly dismisses,
             // rather than when the reminder is initially displayed.
             const now = Date.now();
 
             for (const noteId of reminder.noteIds) {
-
                 const key = `${reminder.userId}:${noteId}`;
-
                 notificationHistory[key] = now;
             }
 
         } else if (message.action === "NEXT_TIME") {
-
             // No five-minute cooldown is created.
             // The visit record prevents immediate repetition.
 
@@ -187,9 +171,7 @@ export function handleReminderAction(message, sender) {
 
 // Clear visit-specific reminder state when a new visit begins.
 export function resetVisitReminder(tabId) {
-
     return enqueue(async () => {
-
         const { visitReminders } =
             await chrome.storage.session.get({
                 visitReminders: {}

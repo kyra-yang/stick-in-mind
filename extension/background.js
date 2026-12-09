@@ -1,4 +1,4 @@
-
+// Background script for the Stick-in-Mind browser extension: running in the background, it monitors webpage visits and triggers reminders for relevant unfinished notes
 import { getCurrentUser } from "./authService.js";
 import { matchNotes } from "./matchService.js";
 import { isRemindersEnabled } from "./settingsService.js";
@@ -22,27 +22,23 @@ const activeRequests = new Map();
 const recentPages = new Map();
 
 
-// Schedule matching after the webpage title has stabilised.
+// delay a matching request until the webpage has finished loading and its title has stabilised
 function scheduleMatching(tabId) {
-
     // Cancel the previous scheduled request for this tab.
     clearTimeout(timers.get(tabId));
 
     const timer = setTimeout(async () => {
-
+        // remove previous timer record
         timers.delete(tabId);
 
         try {
             const tab = await chrome.tabs.get(tabId);
-
             if (tab.active && tab.status === "complete") {
                 await handlePage(tab);
             }
-
         } catch (error) {
-            console.error("Unable to process tab:", error);
+            console.error("Unable to process tab:", error, "; for stick-in-mind remider");
         }
-
     }, DEBOUNCE_DELAY);
 
     timers.set(tabId, timer);
@@ -51,7 +47,6 @@ function scheduleMatching(tabId) {
 
 // Check whether matching results still belong to the current page.
 async function isCurrentPage(tab) {
-
     try {
         const currentTab = await chrome.tabs.get(tab.id);
 
@@ -62,6 +57,7 @@ async function isCurrentPage(tab) {
 
     } catch {
         // The tab may have been closed during matching.
+        console.log("Tab no longer exists:", tab.id, "; for stick-in-mind remider");
         return false;
     }
 }
@@ -69,14 +65,12 @@ async function isCurrentPage(tab) {
 
 // Retrieve relevant unfinished notes for the current webpage.
 async function handlePage(tab) {
-
     let requestId;
 
     try {
         if (!await isRemindersEnabled()) {
             return;
         }
-
         if (!tab.url || tab.incognito) {
             return;
         }
@@ -88,7 +82,6 @@ async function handlePage(tab) {
             url.protocol !== "https:") {
             return;
         }
-
         // Exclude our own application and Google authentication pages.
         if (url.hostname === "localhost" ||
             url.hostname === "127.0.0.1" ||
@@ -101,7 +94,6 @@ async function handlePage(tab) {
         }
 
         const user = await getCurrentUser();
-
         if (user === null) {
             return;
         }
@@ -175,23 +167,18 @@ async function handlePage(tab) {
         // Display relevant notes only if the request, account,
         // consent and webpage are still valid.
         await showReminders(results, user.id, tab, async () =>
-
             activeRequests.get(tab.id)?.requestId === requestId &&
-            await isRemindersEnabled() &&
-            await isCurrentPage(tab) &&
-            (await getCurrentUser())?.id === user.id
+                await isRemindersEnabled() &&
+                await isCurrentPage(tab) &&
+                (await getCurrentUser())?.id === user.id
         );
 
     } catch (error) {
-
         console.error("Automatic matching failed:", error);
-
+    
     } finally {
-
         // Only remove this request, not a newer request.
-        if (requestId !== undefined &&
-            activeRequests.get(tab.id)?.requestId === requestId) {
-
+        if (requestId !== undefined && activeRequests.get(tab.id)?.requestId === requestId) {
             activeRequests.delete(tab.id);
         }
     }
@@ -199,42 +186,35 @@ async function handlePage(tab) {
 
 
 // Detect webpage loading and title changes.
-chrome.tabs.onUpdated.addListener(
-    (tabId, changeInfo, tab) => {
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+    // Invalidate previous requests when navigation starts.
+    if (changeInfo.status === "loading" || changeInfo.url !== undefined) {
+        activeRequests.delete(tabId);
+        clearTimeout(timers.get(tabId));
+        timers.delete(tabId);
 
-        // Invalidate previous requests when navigation starts.
-        if (changeInfo.status === "loading" ||
-            changeInfo.url !== undefined) {
+        // A new webpage visit must not inherit the previous
+        // visit's request cooldown or reminder state.
+        recentPages.delete(tabId);
 
-            activeRequests.delete(tabId);
-
-            clearTimeout(timers.get(tabId));
-            timers.delete(tabId);
-
-            // A new webpage visit must not inherit the previous
-            // visit's request cooldown or reminder state.
-            recentPages.delete(tabId);
-
-            resetVisitReminder(tabId).catch(error => {
-                console.error("Unable to reset visit:", error);
-            });
-        }
-
-        if (tab.active &&
-            tab.status === "complete" &&
-            (changeInfo.status === "complete" ||
-             changeInfo.title !== undefined)) {
-
-            scheduleMatching(tabId);
-        }
+        resetVisitReminder(tabId).catch(error => {
+            console.error("Unable to reset visit:", error);
+        });
     }
-);
+
+    if (tab.active &&
+        tab.status === "complete" &&
+        (changeInfo.status === "complete" ||
+        changeInfo.title !== undefined)) {
+
+        scheduleMatching(tabId);
+    }
+});
 
 
 // Detect switching to another tab.
 // Returning to an existing tab counts as a new visit.
 chrome.tabs.onActivated.addListener(({ tabId }) => {
-
     activeRequests.delete(tabId);
     recentPages.delete(tabId);
 
@@ -253,7 +233,6 @@ chrome.tabs.onActivated.addListener(({ tabId }) => {
 
 // Remove unnecessary state when a tab is closed.
 chrome.tabs.onRemoved.addListener(tabId => {
-
     clearTimeout(timers.get(tabId));
 
     timers.delete(tabId);

@@ -1,3 +1,4 @@
+// retrieve CSRF token from the backend server
 const BACKEND_URL = "http://localhost:8080";
 
 

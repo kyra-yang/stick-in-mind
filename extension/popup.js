@@ -1,3 +1,4 @@
+// render the popup whihc appeared when u click on the icon on the extension bar
 import { getCurrentUser, login } from "./authService.js";
 
 import {
