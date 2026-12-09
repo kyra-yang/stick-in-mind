@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stick-in-Mind</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <header class="header">
+        <img
+            src="stickInMind.png"
+            class="logo"
+            alt="Stick-in-Mind logo"
+        >
+
+        <div>
+            <h1>Stick in Mind</h1>
+            <p>Reminds you of relevant unfinished notes while browsing.</p>
+        </div>
+    </header>
+
+    
+    <main>
+        <p id="status">Checking authentication...</p>
+
+        <!-- {/* Displayed when the user is not authenticated. } -->
+        <button id="loginButton" hidden>
+            Sign in with Google
+        </button>
+
+        <!-- Displayed only for authenticated users. -->
+        <section id="authenticatedSection" hidden>
+            <div class="account">
+                <h3 id="username"></h3>
+                <p id="email"></p>
+            </div>
+
+            <div class="reminder-card">
+                <div class="reminder-header">
+                    <span>Automatic reminders</span>
+
+                    <label class="switch">
+                        <input
+                            type="checkbox"
+                            id="reminderToggle"
+                            aria-label="Enable automatic reminders"
+                        >
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <p id="reminderDescription"></p>
+
+                <p class="privacy-description">
+                    Sends webpage titles to Stick-in-Mind
+                    to find relevant notes.
+                </p>
+
+            </div>
+
+            <p id="reminderStatus"></p>
+
+            <button id="dashboardButton">
+                Open my notes
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Stick in Mind · v0.1.0
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+
+</body>
+</html>
