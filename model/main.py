@@ -7,7 +7,6 @@ app = FastAPI(title="Stick-in-Mind Model Service")
 
 
 # ---------- Request models ----------
-
 # a note that requires embedding generation.
 class NoteInput(BaseModel):
     id: int
@@ -29,7 +28,7 @@ class EncodedNote(BaseModel):
     )
 
 
-# website title and candidate note embeddings: argvs packaged into a request model(send to sort func)
+# website title and note embeddings: argvs packaged into a request model(send to sort func)
 class MatchRequest(BaseModel):
     title: str
     notes: list[EncodedNote]

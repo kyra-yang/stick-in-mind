@@ -3,9 +3,9 @@ from sentence_transformers import SentenceTransformer
 # import the model
 model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
 
-# encode all un-encoded notes
+# encode all notes
 def encode_note(notes):
-    # no un-encoded notes
+    # no note
     if not notes:
         return []
 

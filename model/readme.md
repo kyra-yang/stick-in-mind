@@ -1,4 +1,4 @@
 model directory: sentence embedding model
-v1: all-MiniLM-L6-v2
+v1: all-MiniLM-L6-v2(from hugging face)
 
-to run: python -m uvicorn main:app --port 8000
+# TO RUN: python -m uvicorn main:app --port 8000
