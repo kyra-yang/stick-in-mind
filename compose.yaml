@@ -22,6 +22,7 @@ services:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
       MODEL_SERVICE_URL: http://model:8000
+      MODEL_API_KEY: ${MODEL_API_KEY:?MODEL_API_KEY is required}
     depends_on:
       db:
         condition: service_healthy
@@ -60,6 +61,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 120s
+    environment:
+      MODEL_API_KEY: ${MODEL_API_KEY:?MODEL_API_KEY is required}
 
 volumes:
   db-data:
