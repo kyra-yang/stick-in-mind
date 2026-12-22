@@ -22,10 +22,7 @@ public class MatchController {
     private final MatchService matchService;
     private final UserService userService;
 
-    public MatchController(
-        MatchService matchService,
-        UserService userService) {
-
+    public MatchController(MatchService matchService, UserService userService) {
         this.matchService = matchService;
         this.userService = userService;
     }
@@ -47,10 +44,7 @@ public class MatchController {
 
 
     // helper: get the current user's ownerId
-    private Long getOwnerId(
-        OidcUser oidcUser,
-        OAuth2AuthenticationToken authentication) {
-
+    private Long getOwnerId(OidcUser oidcUser, OAuth2AuthenticationToken authentication) {
         if (oidcUser == null || authentication == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }

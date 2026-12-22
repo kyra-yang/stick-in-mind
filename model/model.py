@@ -1,16 +1,22 @@
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
+import numpy as np
+import os
 
-# import the model
-model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
+# Load the ONNX version of the original model.
+model = TextEmbedding(
+    model_name="sentence-transformers/all-MiniLM-L6-v2",
+    cache_dir=os.getenv("HF_HOME"),
+    threads=1
+)
 
-# encode all un-encoded notes
+
+# Encode all unencoded notes.
 def encode_note(notes):
-    # no un-encoded notes
     if not notes:
         return []
 
     contents = [note["content"] for note in notes]
-    embeddings = model.encode(contents)
+    embeddings = list(model.embed(contents, batch_size=8))
 
     return [{
         "id": note["id"],
@@ -19,26 +25,32 @@ def encode_note(notes):
     } for note, embedding in zip(notes, embeddings)]
 
 
-# sort all the notes according to the relavance of current website title
+# Sort notes according to relevance.
 def matches_sort(title, notes):
-    # if website title empty
-    if not title.strip():
-        return[]
-    # if no encoded notes
-    if not notes:
+    if not title.strip() or not notes:
         return []
 
-    # encode website title
-    title_embedding = model.encode(title)
+    title_embedding = next(model.embed([title]))
 
-    note_embeddings = [note["content"] for note in notes]
-    scores = model.similarity(title_embedding, note_embeddings)[0]
+    note_embeddings = np.asarray(
+        [note["content"] for note in notes],
+        dtype=np.float32
+    )
 
-    # pair note id and relevance(similarity)
+    # Calculate cosine similarity.
+    scores = (note_embeddings @ title_embedding) / np.maximum(
+        np.linalg.norm(note_embeddings, axis=1)
+        * np.linalg.norm(title_embedding),
+        1e-12
+    )
+
     pairs = [{
         "note_id": note["id"],
         "score": float(score)
     } for note, score in zip(notes, scores)]
 
-    # return sorted (notes(id), score) pair
-    return sorted(pairs, key=lambda x: x["score"], reverse=True)
+    return sorted(
+        pairs,
+        key=lambda x: x["score"],
+        reverse=True
+    )

@@ -17,6 +17,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final UserIdentityRepository userIdentityRepository;
 
+    // find user according to their login provider: google...
     public Optional<User> findUserByIdentity(String provider, String providerUserId) {
         UserIdentity.IdentityKey key = new UserIdentity.IdentityKey();
 

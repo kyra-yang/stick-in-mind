@@ -14,9 +14,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class ModelClient {
     private final RestClient restClient;
 
-    public ModelClient(@Value("${model.service.url}") String modelServiceUrl) {
+    public ModelClient(
+        @Value("${model.service.url}") String modelServiceUrl,
+        @Value("${model.service.api-key}") String modelApiKey
+    ) {
         this.restClient = RestClient.builder()
             .baseUrl(modelServiceUrl)
+            .defaultHeader("X-API-Key", modelApiKey)
             .build();
     }
 

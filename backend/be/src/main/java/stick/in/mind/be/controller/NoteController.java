@@ -32,10 +32,7 @@ public class NoteController {
     private final UserService userService;
     
     // helper: get the ownerId of the currently authenticated user
-    private Long getOwnerId(
-        OidcUser oidcUser,
-        OAuth2AuthenticationToken authentication
-    ) {
+    private Long getOwnerId(OidcUser oidcUser, OAuth2AuthenticationToken authentication) {
         if (oidcUser == null || authentication == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         }
