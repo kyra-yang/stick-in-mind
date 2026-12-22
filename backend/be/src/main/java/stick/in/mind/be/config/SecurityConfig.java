@@ -1,5 +1,6 @@
 package stick.in.mind.be.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -20,7 +21,10 @@ public class SecurityConfig {
     private final CustomOidcUserService customOidcUserService;
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) {
+    SecurityFilterChain securityFilterChain(
+        HttpSecurity http,
+        @Value("${app.frontend.url}") String frontendUrl
+    ) {
         return http
             .authorizeHttpRequests(auth -> {
                 auth.requestMatchers("/").permitAll();
@@ -30,7 +34,7 @@ public class SecurityConfig {
                 .userInfoEndpoint(userInfo -> userInfo
                     .oidcUserService(customOidcUserService)
                 )
-                .defaultSuccessUrl("http://localhost:5173/", true)
+                .defaultSuccessUrl(frontendUrl, true)
             )
             .exceptionHandling(exception -> exception
                 .defaultAuthenticationEntryPointFor(
