@@ -1,0 +1,1 @@
+export const APP_URL = "https://stick-in-mind-fe-orcin.vercel.app/";
