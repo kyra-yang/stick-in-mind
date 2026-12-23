@@ -1,5 +1,6 @@
 // retrieve CSRF token from the backend server
-const BACKEND_URL = "http://localhost:8080";
+import { APP_URL } from "./config.js";
+const BACKEND_URL = APP_URL;
 
 
 export async function getCsrfToken() {

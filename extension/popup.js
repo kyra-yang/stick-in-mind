@@ -6,6 +6,8 @@ import {
     setRemindersEnabled
 } from "./settingsService.js";
 
+import { APP_URL } from "./config.js";
+
 
 const status = document.getElementById("status");
 const loginButton = document.getElementById("loginButton");
@@ -98,7 +100,7 @@ reminderToggle.addEventListener("change", async () => {
 // open the existing React profile page.
 dashboardButton.addEventListener("click", () => {
     chrome.tabs.create({
-        url: "http://localhost:5173/profile"
+        url: `${APP_URL}/login`
     });
 });
 

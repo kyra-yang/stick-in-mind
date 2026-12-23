@@ -1,7 +1,7 @@
 // match notes based on the title of the current webpage
 import { getCsrfToken } from "./csrfService.js";
-
-const BACKEND_URL = "http://localhost:8080";
+import { APP_URL } from "./config.js";
+const BACKEND_URL = APP_URL;
 
 
 export async function matchNotes(title) {

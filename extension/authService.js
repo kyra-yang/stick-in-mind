@@ -1,5 +1,6 @@
 // handle authentication-related tasks for the extension.
-const BACKEND_URL = "http://localhost:8080";
+import { APP_URL } from "./config.js";
+const BACKEND_URL = APP_URL;
 
 
 // fetch the currently authenticated user
@@ -27,6 +28,6 @@ export async function getCurrentUser() {
 // open the existing web application for login.
 export function login() {
     chrome.tabs.create({
-        url: "http://localhost:5173/login"
+        url: `${APP_URL}/login`
     });
 }

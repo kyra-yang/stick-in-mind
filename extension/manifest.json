@@ -10,7 +10,8 @@
     ],
     "host_permissions": [
         "http://*/*",
-        "https://*/*"
+        "https://*/*",
+        "https://stick-in-mind-fe-orcin.vercel.app/*"
     ],
     "background": {
         "service_worker": "background.js",
