@@ -85,7 +85,8 @@ async function handlePage(tab) {
         // Exclude our own application and Google authentication pages.
         if (url.hostname === "localhost" ||
             url.hostname === "127.0.0.1" ||
-            url.hostname === "accounts.google.com") {
+            url.hostname === "accounts.google.com" ||
+            url.hostname === "stick-in-mind-fe-orcin.vercel.app") {
             return;
         }
 
