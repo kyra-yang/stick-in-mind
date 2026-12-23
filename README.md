@@ -3,7 +3,7 @@
 ![Stick-in-Mind](extension/stickInMind.png)
 
 ![GitHub Created At](https://img.shields.io/github/created-at/kyra-yang/stick-in-mind?color=bright-green&style=flat-square)
-![GitHub License](https://img.shields.io/github/license/kyra-yang/stick-in-mind?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/license-MIT-brightgreen?style=flat-square)](LICENSE)
 
 Stick-in-Mind is a context-aware reminder application that helps users remember their thoughts, plans, and unfinished tasks by matching their notes with the websites they visit.
 
